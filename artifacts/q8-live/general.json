@@ -1,0 +1,147 @@
+{
+  "mode": "specialized",
+  "form": "general",
+  "blackboard": {
+    "profile": {
+      "schema_version": 1,
+      "candidate_id": "synthetic-alex",
+      "synthetic": true,
+      "personal": {
+        "full_name": "Alex Example",
+        "email": "alex@example.test",
+        "phone": "+1-202-555-0148",
+        "city": "Example City",
+        "linkedin": null
+      },
+      "education": [
+        {
+          "school": "Example University",
+          "degree": "BSc",
+          "field": "Computer Science",
+          "graduation_year": 2022
+        }
+      ],
+      "work_experience": [
+        {
+          "employer": "Example Widgets",
+          "title": "Software Engineer",
+          "start_date": "2022-01",
+          "end_date": "2025-12",
+          "description": "Built synthetic test services."
+        }
+      ],
+      "skills": [
+        "Python",
+        "SQL",
+        "Playwright"
+      ],
+      "verified_answers": [
+        {
+          "question": "Are you authorized to work in the United States?",
+          "value": "Yes",
+          "verified": true,
+          "verified_at": "2026-10-20",
+          "source": "Synthetic fixture author"
+        }
+      ]
+    },
+    "job": "Software engineer building Python test services using SQL and Playwright.\n",
+    "selected_experiences": [
+      {
+        "employer": "Example Widgets",
+        "title": "Software Engineer",
+        "start_date": "2022-01",
+        "end_date": "2025-12",
+        "description": "Built synthetic test services."
+      }
+    ],
+    "selected_skills": [
+      "Python",
+      "SQL",
+      "Playwright"
+    ],
+    "resume_bullets": [
+      "Built synthetic test services."
+    ],
+    "human_answers": {},
+    "draft": [
+      {
+        "field": "name",
+        "question": "Full name",
+        "tag": "input",
+        "value": "Alex Example",
+        "options": []
+      },
+      {
+        "field": "email",
+        "question": "Email address",
+        "tag": "input",
+        "value": "alex@example.test",
+        "options": []
+      },
+      {
+        "field": "experience",
+        "question": "Relevant experience",
+        "tag": "textarea",
+        "value": "Built synthetic test services.",
+        "options": []
+      },
+      {
+        "field": "skills",
+        "question": "Relevant skills",
+        "tag": "textarea",
+        "value": "Python, SQL, Playwright",
+        "options": []
+      }
+    ]
+  },
+  "review": {
+    "name": {
+      "value": "Alex Example",
+      "reason": "Matches the full name in the profile."
+    },
+    "email": {
+      "value": "alex@example.test",
+      "reason": "Matches the email address in the profile."
+    },
+    "experience": {
+      "value": "Built synthetic test services.",
+      "reason": "Matches the description in the work experience and resume bullets."
+    },
+    "skills": {
+      "value": "Python, SQL, Playwright",
+      "reason": "Matches the skills listed in the profile and resume."
+    }
+  },
+  "final": [
+    {
+      "field": "name",
+      "question": "Full name",
+      "tag": "input",
+      "value": "Alex Example",
+      "options": []
+    },
+    {
+      "field": "email",
+      "question": "Email address",
+      "tag": "input",
+      "value": "alex@example.test",
+      "options": []
+    },
+    {
+      "field": "experience",
+      "question": "Relevant experience",
+      "tag": "textarea",
+      "value": "Built synthetic test services.",
+      "options": []
+    },
+    {
+      "field": "skills",
+      "question": "Relevant skills",
+      "tag": "textarea",
+      "value": "Python, SQL, Playwright",
+      "options": []
+    }
+  ],
+  "submitted": true
+}

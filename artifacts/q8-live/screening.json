@@ -1,0 +1,157 @@
+{
+  "mode": "specialized",
+  "form": "screening",
+  "blackboard": {
+    "profile": {
+      "schema_version": 1,
+      "candidate_id": "synthetic-alex",
+      "synthetic": true,
+      "personal": {
+        "full_name": "Alex Example",
+        "email": "alex@example.test",
+        "phone": "+1-202-555-0148",
+        "city": "Example City",
+        "linkedin": null
+      },
+      "education": [
+        {
+          "school": "Example University",
+          "degree": "BSc",
+          "field": "Computer Science",
+          "graduation_year": 2022
+        }
+      ],
+      "work_experience": [
+        {
+          "employer": "Example Widgets",
+          "title": "Software Engineer",
+          "start_date": "2022-01",
+          "end_date": "2025-12",
+          "description": "Built synthetic test services."
+        }
+      ],
+      "skills": [
+        "Python",
+        "SQL",
+        "Playwright"
+      ],
+      "verified_answers": [
+        {
+          "question": "Are you authorized to work in the United States?",
+          "value": "Yes",
+          "verified": true,
+          "verified_at": "2026-10-20",
+          "source": "Synthetic fixture author"
+        }
+      ]
+    },
+    "job": "Software engineer building Python test services using SQL and Playwright.\n",
+    "selected_experiences": [
+      {
+        "employer": "Example Widgets",
+        "title": "Software Engineer",
+        "start_date": "2022-01",
+        "end_date": "2025-12",
+        "description": "Built synthetic test services."
+      }
+    ],
+    "selected_skills": [
+      "Python",
+      "SQL",
+      "Playwright"
+    ],
+    "resume_bullets": [
+      "Built synthetic test services."
+    ],
+    "human_answers": {
+      "availability": "Next month"
+    },
+    "draft": [
+      {
+        "field": "authorization",
+        "question": "Are you authorized to work in the United States?",
+        "tag": "select",
+        "value": "Yes",
+        "options": [
+          "",
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "field": "availability",
+        "question": "When can you start?",
+        "tag": "input",
+        "value": "Next month",
+        "options": []
+      },
+      {
+        "field": "skills",
+        "question": "Relevant skills",
+        "tag": "textarea",
+        "value": "Python, SQL, Playwright",
+        "options": []
+      },
+      {
+        "field": "experience",
+        "question": "Relevant experience",
+        "tag": "textarea",
+        "value": "Built synthetic test services.",
+        "options": []
+      }
+    ]
+  },
+  "review": {
+    "authorization": {
+      "value": "Yes",
+      "reason": "The verified answer in 'verified_answers' confirms 'Yes' as the correct factual answer."
+    },
+    "availability": {
+      "value": "Next month",
+      "reason": "The 'human_answers' field explicitly states 'Next month' as the availability."
+    },
+    "skills": {
+      "value": "Python, SQL, Playwright",
+      "reason": "The 'selected_skills' and 'draft' fields both list 'Python, SQL, Playwright' as the relevant skills."
+    },
+    "experience": {
+      "value": "Built synthetic test services.",
+      "reason": "The 'selected_experiences' and 'resume_bullets' fields both mention 'Built synthetic test services.' as the relevant experience."
+    }
+  },
+  "final": [
+    {
+      "field": "authorization",
+      "question": "Are you authorized to work in the United States?",
+      "tag": "select",
+      "value": "Yes",
+      "options": [
+        "",
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "field": "availability",
+      "question": "When can you start?",
+      "tag": "input",
+      "value": "Next month",
+      "options": []
+    },
+    {
+      "field": "skills",
+      "question": "Relevant skills",
+      "tag": "textarea",
+      "value": "Python, SQL, Playwright",
+      "options": []
+    },
+    {
+      "field": "experience",
+      "question": "Relevant experience",
+      "tag": "textarea",
+      "value": "Built synthetic test services.",
+      "options": []
+    }
+  ],
+  "submitted": true
+}

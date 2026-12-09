@@ -1,0 +1,149 @@
+{
+  "mode": "specialized",
+  "form": "technical",
+  "blackboard": {
+    "profile": {
+      "schema_version": 1,
+      "candidate_id": "synthetic-alex",
+      "synthetic": true,
+      "personal": {
+        "full_name": "Alex Example",
+        "email": "alex@example.test",
+        "phone": "+1-202-555-0148",
+        "city": "Example City",
+        "linkedin": null
+      },
+      "education": [
+        {
+          "school": "Example University",
+          "degree": "BSc",
+          "field": "Computer Science",
+          "graduation_year": 2022
+        }
+      ],
+      "work_experience": [
+        {
+          "employer": "Example Widgets",
+          "title": "Software Engineer",
+          "start_date": "2022-01",
+          "end_date": "2025-12",
+          "description": "Built synthetic test services."
+        }
+      ],
+      "skills": [
+        "Python",
+        "SQL",
+        "Playwright"
+      ],
+      "verified_answers": [
+        {
+          "question": "Are you authorized to work in the United States?",
+          "value": "Yes",
+          "verified": true,
+          "verified_at": "2026-10-20",
+          "source": "Synthetic fixture author"
+        }
+      ]
+    },
+    "job": "Software engineer building Python test services using SQL and Playwright.\n",
+    "selected_experiences": [
+      {
+        "employer": "Example Widgets",
+        "title": "Software Engineer",
+        "start_date": "2022-01",
+        "end_date": "2025-12",
+        "description": "Built synthetic test services."
+      }
+    ],
+    "selected_skills": [
+      "Python",
+      "SQL",
+      "Playwright"
+    ],
+    "resume_bullets": [
+      "Built synthetic test services."
+    ],
+    "human_answers": {
+      "availability": "Next month"
+    },
+    "draft": [
+      {
+        "field": "email",
+        "question": "Email address",
+        "tag": "input",
+        "value": "alex@example.test",
+        "options": []
+      },
+      {
+        "field": "skills",
+        "question": "Relevant skills",
+        "tag": "textarea",
+        "value": "Python, SQL, Playwright",
+        "options": []
+      },
+      {
+        "field": "experience",
+        "question": "Relevant experience",
+        "tag": "textarea",
+        "value": "Built synthetic test services at Example Widgets as a Software Engineer from 2022-01 to 2025-12.",
+        "options": []
+      },
+      {
+        "field": "availability",
+        "question": "When can you start?",
+        "tag": "input",
+        "value": "Next month",
+        "options": []
+      }
+    ]
+  },
+  "review": {
+    "email": {
+      "value": "alex@example.test",
+      "reason": "Matches the email address in the profile."
+    },
+    "skills": {
+      "value": "Python, SQL, Playwright",
+      "reason": "Matches the skills listed in the profile and draft."
+    },
+    "experience": {
+      "value": "Built synthetic test services at Example Widgets as a Software Engineer from 2022-01 to 2025-12.",
+      "reason": "Matches the work experience and resume bullets provided."
+    },
+    "availability": {
+      "value": "Next month",
+      "reason": "Matches the human answer for availability."
+    }
+  },
+  "final": [
+    {
+      "field": "email",
+      "question": "Email address",
+      "tag": "input",
+      "value": "alex@example.test",
+      "options": []
+    },
+    {
+      "field": "skills",
+      "question": "Relevant skills",
+      "tag": "textarea",
+      "value": "Python, SQL, Playwright",
+      "options": []
+    },
+    {
+      "field": "experience",
+      "question": "Relevant experience",
+      "tag": "textarea",
+      "value": "Built synthetic test services at Example Widgets as a Software Engineer from 2022-01 to 2025-12.",
+      "options": []
+    },
+    {
+      "field": "availability",
+      "question": "When can you start?",
+      "tag": "input",
+      "value": "Next month",
+      "options": []
+    }
+  ],
+  "submitted": true
+}
