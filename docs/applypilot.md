@@ -4,7 +4,13 @@ Run from the project root with the project Python environment. The runtime takes
 
     python -m auto_apply.applypilot --profile profiles/dummy.json --job job.txt --endpoint BASE_URL --computer-model GRPO_MODEL --verifier-model SFT_MODEL --form technical --memory answers.sqlite3 --result result.json
 
-The five form choices are general, technical, graduate, location and screening. Each is a local Chromium DOM. The CLI asks for missing or low-confidence answers on stdin and stores them by candidate and question. The result contains selected resume bullets, the draft, the verifier review, final DOM values and the sandbox submission receipt.
+Three agents share one blackboard within an application:
+
+1. The resume agent selects relevant experiences and skills and writes one tailored bullet per selected experience, using only facts from that experience.
+2. The computer-use agent (GRPO checkpoint) reads the blackboard and the live DOM, picks a field, a tool (fill or select) and a value.
+3. The verification agent (SFT checkpoint) reviews every drafted entry against the profile, human answers and selected resume evidence, flags wrong entries and supplies corrections, which are written to the DOM before submission.
+
+The five form choices are general, technical, graduate, location and screening. Each is a local Chromium DOM. When the computer-use agent returns no value or confidence below 0.7, the CLI asks the human once on stdin. The answer is stored in the SQLite persistent memory by candidate and question and reused in later applications. The result contains the blackboard (selected experiences, skills and tailored bullets), the draft, the verifier review, the flagged fields, final DOM values and the sandbox submission receipt.
 
 ## Build the specialist checkpoints
 
@@ -19,6 +25,8 @@ Supply JSONL workflows with a form name, blackboard, initial field values in bef
     python -m auto_apply.pilot_training sft pairs.jsonl verifier-checkpoint
 
 Teacher generation filters demonstrations against live DOM rewards and verifier labels. For each GRPO step eight sampled actions are replayed from the same DOM state. The objective uses within-group standardized rewards and a KL penalty against the warm-up checkpoint.
+
+The live-DOM reward is +1 for a correctly filled field, -0.05 per step, -0.20 for a bad action (broken tool call, failed action or unchanged DOM), +2 for a clean submit and -1 for a submit with errors.
 
 ## Produce measured results
 

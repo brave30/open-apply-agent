@@ -7,6 +7,8 @@ from playwright.sync_api import Error, sync_playwright
 
 from .applypilot import launch_browser, FORMS, POLICY, VERIFY, apply_action, chat, instruction, render_form, snapshot
 
+# Live-DOM reward: every step costs STEP; a bad action is a broken tool call, a failed action or an unchanged DOM.
+STEP, BAD_ACTION, CORRECT_FIELD, CLEAN_SUBMIT, ERROR_SUBMIT = -0.05, -0.20, 1, 2, -1
 
 def restore(page, workflow):
     keys = FORMS[workflow["form"]]
@@ -30,16 +32,16 @@ def score(page, workflow, raw):
             clean = all(f["value"] == expected[f["field"]] for f in snapshot(page))
             submitted = page.locator("form").get_attribute("data-submitted") == "1"
             if not submitted:
-                return -0.25
-            return -0.05 + (2 if clean else -1)
+                return STEP + BAD_ACTION
+            return STEP + (CLEAN_SUBMIT if clean else ERROR_SUBMIT)
         apply_action(page, action, expected)
         after = snapshot(page)
         if after == before:
-            return -0.25
+            return STEP + BAD_ACTION
         changed = next(f for f in after if f["field"] == action["field"])
-        return -0.05 + int(changed["value"] == expected[action["field"]])
+        return STEP + CORRECT_FIELD * (changed["value"] == expected[action["field"]])
     except (ValueError, KeyError, TypeError, AttributeError, Error):
-        return -0.25
+        return STEP + BAD_ACTION
 
 
 def policy_prompt(row, dom):

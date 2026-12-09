@@ -81,9 +81,10 @@ def ollama_chat(endpoint, model, prompt):
                 "additionalProperties": False}
 
     schema = "json"
-    if task.startswith("Select relevant work experience"):
+    if task == RESUME:
         schema = record({"experiences": {"type": "array", "items": {"type": "integer"}},
-                         "skills": {"type": "array", "items": {"type": "string"}}})
+                         "skills": {"type": "array", "items": {"type": "string"}},
+                         "bullets": {"type": "array", "items": {"type": "string"}}})
     elif task == POLICY and data.get("remaining"):
         schema = record({"field": {"type":"string", "enum": data["remaining"]},
                          "tool":{"type":"string","enum":["select","fill"]},
@@ -131,6 +132,10 @@ def instruction(role, state, **data):
     return role + "\nReturn only JSON.\n" + json.dumps({"blackboard": state, **data})
 
 
+RESUME = ('Select relevant work experience indices and skills from the profile, ordered by relevance to the job. '
+          'Rewrite each selected experience as one resume bullet aligned with the job, in the same order, '
+          'using only facts from that experience and the selected skills. Return '
+          '{"experiences":[0],"skills":["skill"],"bullets":["tailored bullet"]}.')
 POLICY = ('Choose one remaining field and return {"field":"id","tool":"fill or select",'
           '"value":"grounded answer","confidence":0.0}. Set confidence from 0 to 1 based on evidence. Use high confidence for exact profile facts. Use null for unknown answers. Choose select for a select tag and fill otherwise.')
 VERIFY = ('Review every entry against source facts, human answers and selected resume evidence. '
@@ -143,17 +148,20 @@ def run(args, page, db):
     source = profile.model_dump(exclude={"resume_files", "verified_answers"})
     source["verified_answers"] = [a.model_dump() for a in profile.verified_answers if a.verified and a.verified_at]
     state = {"profile": source, "job": args.job.read_text(encoding="utf-8")}
-    selected = chat(args.endpoint, args.resume_model, instruction(
-        'Select relevant work experience indices and skills from the profile. Return '
-        '{"experiences":[0],"skills":["skill"]}. Order by relevance.', state))
-    indices, skills = selected["experiences"], selected["skills"]
+    selected = chat(args.endpoint, args.resume_model, instruction(RESUME, state))
+    indices, skills, bullets = selected["experiences"], selected["skills"], selected["bullets"]
     if not isinstance(indices, list) or any(type(i) != int or not 0 <= i < len(profile.work_experience) for i in indices):
         raise ValueError("Resume agent selected an invalid experience")
     if not isinstance(skills, list) or any(s not in profile.skills for s in skills):
         raise ValueError("Resume agent selected an unknown skill")
-    state["selected_experiences"] = [profile.work_experience[i].model_dump() for i in dict.fromkeys(indices)]
+    if len(indices) != len(set(indices)):
+        raise ValueError("Resume agent selected an experience twice")
+    if not isinstance(bullets, list) or len(bullets) != len(indices) or any(
+            not isinstance(b, str) or not b.strip() for b in bullets):
+        raise ValueError("Resume agent must write one bullet per selected experience")
+    state["selected_experiences"] = [profile.work_experience[i].model_dump() for i in indices]
     state["selected_skills"] = list(dict.fromkeys(skills))
-    state["resume_bullets"] = [e["description"] for e in state["selected_experiences"]]
+    state["resume_bullets"] = [b.strip() for b in bullets]
     baseline = args.baseline
     keys = FORMS[args.form]
     state["human_answers"] = {k:v for k,v in db.execute(
@@ -178,6 +186,7 @@ def run(args, page, db):
     entries = chat(args.endpoint, args.verifier_model, instruction(VERIFY, {"profile":source,"job":state["job"],"draft":state["draft"]} if baseline else state))["entries"]
     if set(entries) != set(keys):
         raise ValueError("Verifier must review every field")
+    flags = [f["field"] for f in state["draft"] if entries[f["field"]]["value"] != f["value"]]
     for field in state["draft"]:
         key = field["field"]
         value = state["human_answers"].get(key) or entries[key]["value"]
@@ -192,7 +201,7 @@ def run(args, page, db):
         if page.locator("#" + key).input_value() != value:
             raise ValueError("Verified value did not reach the DOM")
     page.get_by_role("button", name="Submit").click()
-    return {"mode":"baseline" if baseline else "specialized", "form":args.form, "blackboard":state, "review":entries, "final":snapshot(page),
+    return {"mode":"baseline" if baseline else "specialized", "form":args.form, "blackboard":state, "review":entries, "flags":flags, "final":snapshot(page),
             "submitted":page.locator("form").get_attribute("data-submitted") == "1"}
 
 

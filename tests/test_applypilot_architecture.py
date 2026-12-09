@@ -51,9 +51,10 @@ def test_role_handoffs_and_verified_submission_across_forms(tmp_path, monkeypatc
     def respond(endpoint, model, prompt):
         data = json.loads(prompt.split("Return only JSON.\n")[1])
         if model == "resume":
-            return {"skills":["Python"], "experiences":[0]}
+            return {"skills":["Python"], "experiences":[0], "bullets":["Built Python test services."]}
         state = data["blackboard"]
         assert state["selected_skills"] == ["Python"]
+        assert state["resume_bullets"] == ["Built Python test services."]
         if model == "computer":
             key = data["remaining"][0]
             value = answers[key]
